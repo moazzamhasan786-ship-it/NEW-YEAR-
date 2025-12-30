@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayesha ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Background wrapper for zoom */
+.bg{
+    position:fixed;
+    inset:0;
+    background:url("https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1350&q=80") center/cover no-repeat;
+    animation: slowZoom 30s ease-in-out infinite alternate;
+    filter: blur(6px);
+    transform: scale(1.1);
+    z-index:-2;
+}
+
+/* Dark overlay */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:-1;
+}
+
+/* Slow zoom animation */
+@keyframes slowZoom{
+    from{transform:scale(1.1);}
+    to{transform:scale(1.25);}
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+/* Falling hearts */
+.heart{
+    position:absolute;
+    color:#ff9ad5;
+    animation: fall 6s linear infinite;
+    pointer-events:none;
+}
+@keyframes fall{
+    0%{transform:translateY(-10vh);opacity:1;}
+    100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* Main card */
+.container{
+    position:relative;
+    z-index:2;
+    background:rgba(0,0,0,0.55);
+    padding:26px;
+    border-radius:24px;
+    max-width:360px;
+    text-align:center;
+    box-shadow:0 0 35px #ff69b4;
+}
+
+/* Name glow */
+.name{
+    font-size:42px;
+    background:linear-gradient(45deg,#ff69b4,#c77dff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 18px #ff69b4;
+    animation: float 3s ease-in-out infinite alternate;
+}
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-14px);}
+}
+
+/* Message */
+.message{
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.6;
+    min-height:140px;
+    color:#ffe6f2;
+    text-shadow:0 0 10px #ff9ad5;
+}
+
+/* Button */
+.btn{
+    margin-top:20px;
+    padding:12px 26px;
+    font-size:18px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(45deg,#ff69b4,#c77dff);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 18px #ff69b4;
+    transition:transform 0.3s;
+}
+.btn:hover{transform:scale(1.08);}
+
+/* Gift section */
+.gift-section{
+    display:none;
+    z-index:2;
+    text-align:center;
+}
+
+/* Gift box */
+.gift{
+    width:160px;
+    cursor:pointer;
+    animation: shake 2s infinite;
+    filter:drop-shadow(0 0 18px #ff69b4);
+}
+@keyframes shake{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(4deg);}
+    50%{transform:rotate(0deg);}
+    75%{transform:rotate(-4deg);}
+    100%{transform:rotate(0deg);}
+}
+
+/* Love note */
+.note{
+    display:none;
+    margin-top:22px;
+    padding:26px;
+    border-radius:22px;
+    font-size:18px;
+    line-height:1.7;
+    background:linear-gradient(135deg,#ff9ad5,#b983ff);
+    color:#2b0033;
+    box-shadow:0 0 30px #ff69b4;
+    animation: fadeIn 1s ease forwards;
+}
+
+.note strong{
+    color:#6a007a;
+    text-shadow:0 0 6px #ffffff;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.85);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div id="hearts"></div>
+
+<!-- Main -->
+<div class="container" id="main">
+    <div class="name">Ayesha ❤️</div>
+    <div class="message" id="text"></div>
+    <button class="btn" onclick="openGift()">Open Your Gift 🎁</button>
+</div>
+
+<!-- Gift -->
+<div class="gift-section" id="gift">
+    <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png"
+         class="gift" onclick="showNote()" alt="Gift">
+
+    <div class="note" id="note">
+        💌 You are my calm, my smile, my home.  
+        <br><br>
+        As this New Year begins ✨  
+        I don’t wish for anything big.  
+        I just want <strong>you by my side</strong>,  
+        in every moment, every day 🤍  
+        <br><br>
+        With you, every year feels right.  
+        <strong>Happy New Year, my love ♾️❤️</strong>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="song" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<script>
+/* Hearts */
+const hearts=document.getElementById("hearts");
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(14+Math.random()*20)+"px";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},350);
+
+/* Typewriter */
+const text="You came into my life like a blessing 🌸. Your smile brings peace to my heart, and your presence makes everything feel complete 🤍. I don’t need a perfect world… I just need you, always ♾️.";
+let i=0;
+(function type(){
+    if(i<text.length){
+        document.getElementById("text").innerHTML+=text.charAt(i++);
+        setTimeout(type,40);
+    }
+})();
+
+/* Actions */
+function openGift(){
+    main.style.display="none";
+    gift.style.display="block";
+    song.play();
+}
+function showNote(){
+    note.style.display="block";
+}
+</script>
+
+</body>
+</html>
